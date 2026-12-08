@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-ink-100 leading-normal antialiased;
+  }
+
+  ::selection {
+    @apply bg-mascot-400/30 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-ink-700;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-600;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-2xl border border-white/[0.06] bg-ink-980/90 backdrop-blur-xl;
+  }
+
+  .glass-card {
+    @apply rounded-2xl border border-white/[0.06] bg-ink-980;
+  }
+
+  .card-lift {
+    @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lift;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-mascot-400 px-5 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-mascot-500 hover:shadow-glow active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-sm;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-ink-900 px-4 py-2.5 text-sm font-medium text-ink-200 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-mascot-400/40 hover:text-mascot-300 hover:shadow-sm active:scale-[0.98];
+  }
+
+  .input-dark {
+    @apply border border-white/[0.08] bg-ink-900 text-ink-100 placeholder:text-ink-400 transition-all duration-200 focus:border-mascot-400/50 focus:outline-none focus:ring-4 focus:ring-mascot-400/10;
+  }
+}
+
+@layer utilities {
+  .ambient-glow {
+    background-image:
+      radial-gradient(circle at 85% -5%, rgba(244, 114, 182, 0.10), transparent 42%),
+      radial-gradient(circle at 0% 100%, rgba(244, 114, 182, 0.05), transparent 38%);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Simulated render effects, one per studio preset */
+.render-img {
+  transition: filter 0.6s ease;
+  will-change: transform, filter;
+}
+
+.render-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+}
+
+.render-cinematic-3d {
+  animation: render-cinematic 9s ease-in-out infinite alternate;
+}
+.render-cinematic-3d + .render-overlay {
+  background: linear-gradient(180deg, rgba(255, 170, 110, 0.18), transparent 40%, rgba(0, 0, 0, 0.45));
+  animation: render-sheen 6s ease-in-out infinite alternate;
+}
+
+.render-cyberpunk-drift {
+  animation: render-cyber 4s steps(2, end) infinite;
+}
+.render-cyberpunk-drift + .render-overlay {
+  background: repeating-linear-gradient(0deg, rgba(244, 114, 182, 0.16) 0 2px, transparent 2px 6px);
+  animation: render-scan 3s linear infinite;
+}
+
+.render-liquid-chrome {
+  filter: grayscale(1) contrast(1.35) brightness(1.08);
+  animation: render-chrome 7s ease-in-out infinite alternate;
+}
+.render-liquid-chrome + .render-overlay {
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.55) 45%, transparent 60%);
+  background-size: 250% 100%;
+  animation: shimmer 3.2s linear infinite;
+}
+
+.render-anime-vfx {
+  filter: saturate(1.6) contrast(1.15);
+  animation: render-anime 2.4s ease-in-out infinite alternate;
+}
+.render-anime-vfx + .render-overlay {
+  background: radial-gradient(circle at 30% 25%, rgba(244, 114, 182, 0.5), transparent 28%),
+    radial-gradient(circle at 75% 80%, rgba(255, 30, 56, 0.35), transparent 40%);
+  animation: render-pulse 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes render-cinematic {
+  from { transform: scale(1.02) translate3d(0, 0, 0); filter: contrast(1.05) saturate(1.05); }
+  to { transform: scale(1.12) translate3d(-2%, -1%, 0); filter: contrast(1.12) saturate(1.2) sepia(0.08); }
+}
+@keyframes render-sheen {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+@keyframes render-cyber {
+  0% { transform: translate3d(0, 0, 0) skewX(0deg); filter: hue-rotate(0deg) saturate(1.4); }
+  50% { transform: translate3d(-1%, 0, 0) skewX(-1deg); filter: hue-rotate(-18deg) saturate(1.8); }
+  100% { transform: translate3d(1%, 0, 0) skewX(1deg); filter: hue-rotate(12deg) saturate(1.6); }
+}
+@keyframes render-scan {
+  from { background-position: 0 0; }
+  to { background-position: 0 24px; }
+}
+@keyframes render-chrome {
+  from { transform: scale(1) rotate(0deg); }
+  to { transform: scale(1.06) rotate(0.6deg); }
+}
+@keyframes render-anime {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+@keyframes render-pulse {
+  from { opacity: 0.35; }
+  to { opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
