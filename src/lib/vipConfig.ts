@@ -16,7 +16,7 @@ export const SELLAUTH_PLANS: SellAuthPlan[] = [
     duration: '1 Month',
     price: 14.99,
     compareAt: 24.99,
-  url: `https://${'faithle3d'}about:sanitized`,
+  url: `https://faithle3d.mysellauth.com/product/starter-pass-1-month`,
 
     features: [
       '8 Ultra AI Videos (Luma Ray2 • Wan 2.1 • Seedance)',
