@@ -238,7 +238,8 @@ export function redeemCode(rawCode: string): RedeemResult {
   }
 
   // Official VIP keys (must start with FAITHLE- or FAITHLEINF)
-  if (code === 'FAITHLEINF' || (code.startsWith('FAITHLE-') && code.length >= 10)) {
+ if (code === 'FAITHLEINF' || ((code.startsWith('FAITHLE-') || code.startsWith('F3D-')) && code.length >= 9)) {
+
     let days: number | null = null;
     let planLabel = 'Ultimate VIP Pass';
 
