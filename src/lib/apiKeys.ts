@@ -11,10 +11,11 @@ const NON_STOCK_TERMS = new Set([
   '3d', 'abstract', 'scifi', 'sci', 'fi', 'render', 'cgi', 'blender', 'unreal',
   'anime', 'cartoon', 'avatar', 'mascot', 'character', 'portal', 'hologram',
   'cyborg', 'alien', 'monster', 'dragon', 'magic', 'spell', 'superhero',
-  'cyberpunk', 'futuristic', 'voxel', 'lowpoly', 'isometric', 'surreal',
+  'voxel', 'lowpoly', 'isometric', 'surreal',
 ]);
 
 const STOP_WORDS = new Set([
+  'cyberpunk', 'futuristic',
   'the', 'and', 'for', 'with', 'from', 'into', 'over', 'under', 'near', 'middle', 'midle', 'where', 'through',
   'make', 'create', 'generate', 'show', 'video', 'clip', 'scene', 'animation', 'animated', 'creating', 'truly',
   'cute', 'cool', 'epic', 'amazing', 'beautiful', 'realistic', 'cinematic', 'hyper', 'ultra', 'endless', 'expanse',
@@ -87,35 +88,45 @@ export async function generateSceneVideoUrl(prompt: string): Promise<string | nu
   const apiKey = (PIXABAY_API_KEYS.at(0) ?? '').trim();
   if (apiKey.length <= 5) return null;
 
-  const tokens = coreWords.slice(0, 3);
-  const queryText = tokens.join(' ') === 'sport car' ? 'sports car' : tokens.join(' ');
-
-  try {
-    const endpoint =
-      ['https://pixabay.com', 'api', 'videos', ''].join('/') +
-      '?key=' +
-      apiKey +
-      '&q=' +
-      encodeURIComponent(queryText) +
-      '&per_page=20&order=popular';
-    const res = await fetch(endpoint);
-    if (res.ok) {
-      const data = (await res.json()) as {
-        hits?: Array<{
-          tags?: string;
-          videos?: { medium?: { url?: string }; large?: { url?: string } };
-        }>;
-      };
-      const allHits = data.hits ?? [];
-      const strictHits = allHits.filter((h) => hitMatchesAllTokens(h.tags, tokens));
-      if (strictHits.length > 0) {
-        const pick = strictHits[Math.floor(Math.random() * Math.min(3, strictHits.length))];
-        const hitUrl = pick?.videos?.large?.url || pick?.videos?.medium?.url;
-        if (hitUrl) return hitUrl;
-      }
+  const searchAttempts: string[][] = [];
+  if (coreWords.length >= 2) {
+    searchAttempts.push(coreWords.slice(0, 2));
+  }
+  for (const word of coreWords) {
+    if (word !== 'night' && word !== 'life' && word !== 'time') {
+      searchAttempts.push([word]);
     }
-  } catch {
-    /* ignore */
+  }
+
+  for (const tokens of searchAttempts) {
+    const queryText = tokens.join(' ') === 'sport car' ? 'sports car' : tokens.join(' ');
+    try {
+      const endpoint =
+        ['https://pixabay.com', 'api', 'videos', ''].join('/') +
+        '?key=' +
+        apiKey +
+        '&q=' +
+        encodeURIComponent(queryText) +
+        '&per_page=20&order=popular';
+      const res = await fetch(endpoint);
+      if (res.ok) {
+        const data = (await res.json()) as {
+          hits?: Array<{
+            tags?: string;
+            videos?: { medium?: { url?: string }; large?: { url?: string } };
+          }>;
+        };
+        const allHits = data.hits ?? [];
+        const strictHits = allHits.filter((h) => hitMatchesAllTokens(h.tags, tokens));
+        if (strictHits.length > 0) {
+          const pick = strictHits[Math.floor(Math.random() * Math.min(3, strictHits.length))];
+          const hitUrl = pick?.videos?.large?.url || pick?.videos?.medium?.url;
+          if (hitUrl) return hitUrl;
+        }
+      }
+    } catch {
+      /* ignore */
+    }
   }
 
   return null;
