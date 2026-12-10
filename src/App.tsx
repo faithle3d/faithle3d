@@ -142,6 +142,7 @@ export default function App() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-ink-100 bg-white/90 px-3 backdrop-blur-xl sm:px-5">
+               <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-ink-100 bg-white/90 px-3 backdrop-blur-xl sm:px-5">
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -159,28 +160,43 @@ export default function App() {
             >
               <PanelLeft className="h-5 w-5" />
             </button>
+            <span className="text-sm font-extrabold tracking-tight text-ink-900 lg:hidden">
+              FAITHLE<span className="text-rose-500">3D</span>
+            </span>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <span className={`hidden text-xs font-medium sm:inline ${entitlements.isVip ? 'font-semibold text-emerald-600' : 'text-ink-500'}`}>
+          <div className="flex items-center gap-1.5 sm:gap-2.5">
+            <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium sm:px-0 sm:py-0 sm:text-xs ${entitlements.isVip ? 'bg-emerald-50 font-semibold text-emerald-600 sm:bg-transparent' : 'bg-ink-50 text-ink-600 sm:bg-transparent sm:text-ink-500'}`}>
               {entitlements.isVip
-                ? 'VIP · Unlimited renders'
-                : `${freeRendersLeft} free render${freeRendersLeft === 1 ? '' : 's'} left`}
+                ? 'VIP ∞'
+                : `${freeRendersLeft} free`}
             </span>
+
+            {!entitlements.isVip && (
+              <button
+                type="button"
+                onClick={() => openVip('upgrade')}
+                className="flex items-center gap-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm transition hover:opacity-95 active:scale-95 sm:px-3 sm:py-1.5 sm:text-xs"
+              >
+                <Crown className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                <span>VIP</span>
+              </button>
+            )}
 
             <button
               type="button"
               onClick={() => setProfileOpen(true)}
               aria-label="Open profile"
-              className="flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50/70 px-2.5 py-1.5 text-xs font-semibold text-ink-800 transition hover:bg-rose-100 active:scale-95"
+              className="flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50/70 px-2 py-1 text-xs font-semibold text-ink-800 transition hover:bg-rose-100 active:scale-95 sm:gap-2 sm:px-2.5 sm:py-1.5"
             >
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-rose-500 text-white">
                 <User className="h-3.5 w-3.5" />
               </span>
-              <span className="pr-1">Profile</span>
+              <span className="hidden pr-1 sm:inline">Profile</span>
             </button>
           </div>
         </header>
+
 
         <main className={`ambient-glow flex-1 px-3 py-4 sm:px-6 lg:px-8 lg:py-6 ${activeTab === 'editor' ? '!block !items-start overflow-y-auto' : ''}`}>
           <div className={activeTab === 'workspace' ? 'mx-auto w-full max-w-7xl animate-fade-up' : 'hidden'}>
