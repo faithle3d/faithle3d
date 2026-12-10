@@ -7,16 +7,10 @@ export const FAL_AI_KEYS: string[] = [];
 
 const FREE_ULTRA_USED_KEY = 'faithle3d.freeUltraUsed';
 
-const NON_STOCK_TERMS = new Set([
-  '3d', 'abstract', 'scifi', 'sci', 'fi', 'render', 'cgi', 'blender', 'unreal',
-  'anime', 'cartoon', 'avatar', 'mascot', 'character', 'portal', 'hologram',
-  'cyborg', 'alien', 'monster', 'dragon', 'magic', 'spell', 'superhero',
-  'voxel', 'lowpoly', 'isometric', 'surreal',
-]);
-
 const STOP_WORDS = new Set([
   'cyberpunk', 'futuristic',
   'the', 'and', 'for', 'with', 'from', 'into', 'over', 'under', 'near', 'middle', 'midle', 'where', 'through',
+
   'make', 'create', 'generate', 'show', 'video', 'clip', 'scene', 'animation', 'animated', 'creating', 'truly',
   'cute', 'cool', 'epic', 'amazing', 'beautiful', 'realistic', 'cinematic', 'hyper', 'ultra', 'endless', 'expanse',
   'pink', 'red', 'blue', 'green', 'yellow', 'purple', 'black', 'white', 'neon', 'dark', 'glowing', 'golden', 'lush',
@@ -41,15 +35,6 @@ export function markFreeUltraTrialUsed(): void {
   }
 }
 
-function hasNonStockIntent(raw: string): boolean {
-  const words = raw
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .split(/\s+/)
-    .filter(Boolean);
-  return words.some((w) => NON_STOCK_TERMS.has(w));
-}
-
 function extractCoreKeywords(raw: string): string[] {
   return raw
     .toLowerCase()
@@ -71,10 +56,6 @@ function hitMatchesAllTokens(tags: string | undefined, tokens: string[]): boolea
 export async function generateSceneVideoUrl(prompt: string): Promise<string | null> {
   const cleanPrompt = prompt.trim();
   if (!cleanPrompt) return null;
-
-  if (hasNonStockIntent(cleanPrompt)) {
-    return null;
-  }
 
   const normalized = cleanPrompt
     .toLowerCase()
