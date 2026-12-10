@@ -67,22 +67,14 @@ export async function generateSceneVideoUrl(prompt: string): Promise<string | nu
   if (coreWords.length === 0) return null;
 
   const apiKey = (PIXABAY_API_KEYS.at(0) ?? '').trim();
-  if (apiKey.length <= 5) return null;
-
   const searchAttempts: string[][] = [];
   if (coreWords.length >= 2) {
     searchAttempts.push(coreWords.slice(0, 2));
   }
-  for (const word of coreWords) {
-    if (word !== 'night' && word !== 'life' && word !== 'time') {
-      searchAttempts.push([word]);
-    }
+  if (coreWords.length >= 1) {
+    searchAttempts.push([coreWords[0]]);
   }
 
-  for (const tokens of searchAttempts) {
-    const queryText = tokens.join(' ') === 'sport car' ? 'sports car' : tokens.join(' ');
-    try {
-      const endpoint =
         ['https://pixabay.com', 'api', 'videos', ''].join('/') +
         '?key=' +
         apiKey +
