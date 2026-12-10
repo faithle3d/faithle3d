@@ -14,6 +14,7 @@ export interface RedeemResult {
 
 const CREDITS_STORAGE_KEY = 'faithle3d.creditsBalance';
 const FREE_SCENES_KEY = 'faithle_free_scenes';
+const PROMO_CLAIMED_KEY = 'faithle3d.claimedPromos';
 
 export const FREE_SCENES_LIMIT = 3;
 
@@ -182,12 +183,62 @@ export function readEntitlements(): Entitlements {
   }
 }
 
+function hasClaimedPromo(promoCode: string): boolean {
+  try {
+    const raw = window.localStorage.getItem(PROMO_CLAIMED_KEY);
+    const list = raw ? (JSON.parse(raw) as string[]) : [];
+    return Array.isArray(list) && list.includes(promoCode);
+  } catch {
+    return false;
+  }
+}
+
+function markPromoClaimed(promoCode: string): void {
+  try {
+    const raw = window.localStorage.getItem(PROMO_CLAIMED_KEY);
+    const list = raw ? (JSON.parse(raw) as string[]) : [];
+    const next = Array.isArray(list) ? Array.from(new Set([...list, promoCode])) : [promoCode];
+    window.localStorage.setItem(PROMO_CLAIMED_KEY, JSON.stringify(next));
+  } catch {
+    // ignore
+  }
+}
+
 export function redeemCode(rawCode: string): RedeemResult {
   const code = rawCode.trim().toUpperCase();
   if (!code) {
-    return { ok: false, message: 'Please enter a valid VIP key.' };
+    return { ok: false, message: 'Please enter a valid VIP or promo key.' };
   }
-  if (code.startsWith('FAITHLE') || code.length >= 6) {
+
+  // TikTok promo code: +3 bonus free renders (one-time per device)
+  if (code === 'TIKTOK3') {
+    if (hasClaimedPromo('TIKTOK3')) {
+      return { ok: false, message: 'Promo code TIKTOK3 has already been claimed on this device.' };
+    }
+    markPromoClaimed('TIKTOK3');
+    addCredits(3);
+
+    const current = readEntitlements();
+    const next: Entitlements = {
+      ...current,
+      totalFreeLimit: current.totalFreeLimit + 3,
+    };
+
+    try {
+      window.localStorage.setItem(VIP_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+
+    return {
+      ok: true,
+      message: '+3 Free Bonus Renders added! Enjoy creating in Faithle3D.',
+      entitlements: next,
+    };
+  }
+
+  // Official VIP keys (must start with FAITHLE- or FAITHLEINF)
+  if (code === 'FAITHLEINF' || (code.startsWith('FAITHLE-') && code.length >= 10)) {
     let days: number | null = null;
     let planLabel = 'Ultimate VIP Pass';
 
@@ -222,7 +273,8 @@ export function redeemCode(rawCode: string): RedeemResult {
       entitlements: next,
     };
   }
-  return { ok: false, message: 'Invalid VIP key.' };
+
+  return { ok: false, message: 'Invalid VIP or promo code.' };
 }
 
 export function initIntegrityCheck(): void {}
