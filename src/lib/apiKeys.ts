@@ -10,7 +10,6 @@ const FREE_ULTRA_USED_KEY = 'faithle3d.freeUltraUsed';
 const STOP_WORDS = new Set([
   'cyberpunk', 'futuristic',
   'the', 'and', 'for', 'with', 'from', 'into', 'over', 'under', 'near', 'middle', 'midle', 'where', 'through',
-
   'make', 'create', 'generate', 'show', 'video', 'clip', 'scene', 'animation', 'animated', 'creating', 'truly',
   'cute', 'cool', 'epic', 'amazing', 'beautiful', 'realistic', 'cinematic', 'hyper', 'ultra', 'endless', 'expanse',
   'pink', 'red', 'blue', 'green', 'yellow', 'purple', 'black', 'white', 'neon', 'dark', 'glowing', 'golden', 'lush',
@@ -75,6 +74,10 @@ export async function generateSceneVideoUrl(prompt: string): Promise<string | nu
     searchAttempts.push([coreWords[0]]);
   }
 
+  for (const tokens of searchAttempts) {
+    const queryText = tokens.join(' ');
+    try {
+      const endpoint =
         ['https://pixabay.com', 'api', 'videos', ''].join('/') +
         '?key=' +
         apiKey +
