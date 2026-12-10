@@ -16,7 +16,7 @@ export const SELLAUTH_PLANS: SellAuthPlan[] = [
     duration: '1 Month',
     price: 14.99,
     compareAt: 24.99,
-    url: 'https://faithle3d.mysellauth.com/',
+    url: 'https://mysellauth.com',
     features: [
       '8 Ultra AI Videos (Luma Ray2 • Wan 2.1 • Seedance)',
       'Unlimited 3D Motion & Instant Scene Renders',
@@ -30,7 +30,7 @@ export const SELLAUTH_PLANS: SellAuthPlan[] = [
     price: 39.99,
     compareAt: 69.99,
     badge: 'Most Popular',
-    url: 'https://faithle3d.mysellauth.com/',
+    url: 'https://mysellauth.com',
     features: [
       '30 Ultra AI Videos (Real AI Image & Text-to-Video)',
       '35+ Pro Viral 3D Motion Presets + Studio Retouch',
@@ -44,7 +44,7 @@ export const SELLAUTH_PLANS: SellAuthPlan[] = [
     price: 99.99,
     compareAt: 149.99,
     badge: 'Best Value',
-    url: 'https://faithle3d.mysellauth.com/',
+    url: 'https://mysellauth.com',
     features: [
       '250 Ultra AI Videos + Full VIP Studio Access',
       'All Future 3D & AI Video Models Unlocked',
