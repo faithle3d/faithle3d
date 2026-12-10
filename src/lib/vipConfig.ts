@@ -31,7 +31,7 @@ export const SELLAUTH_PLANS: SellAuthPlan[] = [
     price: 39.99,
     compareAt: 69.99,
     badge: 'Most Popular',
-url: `https://${'faithle3d'}about:sanitized`,
+url: `https://faithle3d.mysellauth.com/product/creator-pass-5-months`,
 
     features: [
       '30 Ultra AI Videos (Real AI Image & Text-to-Video)',
@@ -46,7 +46,7 @@ url: `https://${'faithle3d'}about:sanitized`,
     price: 99.99,
     compareAt: 149.99,
     badge: 'Best Value',
-url: `https://${'faithle3d'}about:sanitized`,
+url: `https://faithle3d.mysellauth.com/product/unlimited-pack-1-year`,
 
     features: [
       '250 Ultra AI Videos + Full VIP Studio Access',
