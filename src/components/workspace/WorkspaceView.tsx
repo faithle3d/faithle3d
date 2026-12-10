@@ -724,7 +724,8 @@ const [engineMode, setEngineMode] = useState<EngineMode>('glow-3d');
                     message={message as RenderedMessage}
                     onAnimate={(m) => void animateFineTouchImage(m)}
                     animating={isRendering}
-         
+         isVip={isVip}
+
                     onFullscreen={setFullscreenImageUrl}
                     onOpenVip={onOpenVip}
                   />
@@ -877,17 +878,20 @@ function ChatMessageBubble({ message }: { message: DisplayMessage }) {
 }
 function RenderMessageBubble({
   message,
+  isVip,
   onAnimate,
   onFullscreen,
   animating,
   onOpenVip,
 }: {
   message: RenderedMessage;
+  isVip: boolean;
   onAnimate: (message: RenderedMessage) => void;
   onFullscreen: (url: string) => void;
   animating: boolean;
   onOpenVip: () => void;
 }) {
+
   const preset = getPreset(message.presetId) ?? PRESETS.at(0)!;
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -951,7 +955,8 @@ function RenderMessageBubble({
       a.remove();
     }
   };
-const isVipForWatermark = false;
+const isVipForWatermark = isVip;
+
 
   const handleDownloadImage = async () => {
     if (!message.imageUrl) return;
